@@ -1,0 +1,81 @@
+* {
+    /* Global settings */
+    font-family: JetBrainsMono Nerd Font Propo;
+    font-size: 13px;
+    font-weight: normal;
+    min-height: 0px;
+    border-radius: 15px;
+}
+  
+   /* Per-module settings */
+
+window#waybar {
+    background: transparent;
+}
+
+tooltip {
+    background: #282828;
+    color: #ebdbb2;
+}
+
+button:hover {
+    background: #1d2021;
+}
+
+#workspaces {
+    background: #282828;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    color: #ebdbb2;
+}
+
+#workspaces button.urgent {
+    color: #cc241d;
+}
+
+#workspaces button.focused, #workspaces button.active {
+    color: #d65d0e;
+}
+
+#power {
+    background: #282828;
+}
+
+#mode,
+#scratchpad,
+#clock,
+#tray,
+#language,
+#pulseaudio,
+#network,
+#backlight,
+#battery,
+#power-profiles-daemon,
+#idle_inhibitor,
+#custom-power {
+    padding: 0 7px;
+    color: #ebdbb2;
+    background: #282828;
+}
+
+#network.disconnected {
+    color: #cc241d;
+}
+
+#battery.charging, #battery.plugged {
+    color: #98971a;
+}
+
+#battery.critical:not(.charging) {
+    color: #cc241d;
+}
+
+#power-profiles-daemon.performance {
+    color: #d79921;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #98971a;
+}

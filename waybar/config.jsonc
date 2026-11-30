@@ -1,0 +1,179 @@
+// -*- mode: jsonc -*-
+{
+    "reload_style_on_change": true,
+    "layer": "top", // Waybar at top layer
+    "position": "top", // Waybar position (top|bottom|left|right)
+    "margin-top": 4, // Waybar margin:/-top/-left/-right/-bottom 
+    "margin-left": 4,
+    "margin-right": 4,
+    "height": 30, // Waybar height (to be removed for auto height)
+    "spacing": 4, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/scratchpad"
+    ],
+    "modules-center": [
+	"clock"
+    ],
+    "modules-right": [
+        "tray",
+	"sway/language",
+	"network",
+	"pulseaudio",
+	"backlight",
+	"group/power"
+    ],
+    // Groups configuration
+    "group/power": {
+	"orientation": "inherit",
+	"drawer": {
+	    "transition-duration": 500,
+	    "children-class": "not-power",
+	    "transition-left-to-right": false
+	},
+	"modules": [
+	    "battery",
+	    "power-profiles-daemon",
+	    "idle_inhibitor",
+	    "custom/power"
+	]
+    },
+    // Modules configuration
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{icon}",
+        "format-icons": {
+            "urgent": "",
+            "focused": "",
+            "default": ""
+        }
+    },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 10,
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
+    },
+    "clock": {
+	"format": "{:%H:%M}",
+	"format-alt": "{:%a, %b %d}",
+	"tooltip-format": "<tt><small>{calendar}</small></tt>",
+	"calendar": {
+		"mode"             : "year",
+		"mode-mon-col"     : 3,
+		"weeks-pos"        : "right",
+		"first-day-of-week": 1,
+		"on-scroll"        : 1,
+		"on-click-right"   : "mode",
+		"format": {
+			"months":     "<span color='#ebdbb2'><b>{}</b></span>",
+			"days":       "<span color='#ebdbb2'><b>{}</b></span>",
+			"weeks":      "<span color='#8ec07c'><b>W{}</b></span>",
+			"weekdays":   "<span color='#fabd2f'><b>{}</b></span>",
+			"today":      "<span color='#fe8019'><b><u>{}</u></b></span>"
+		}
+	},
+	"actions": {
+		"on-click-right": "mode",
+		"on-click-forward": "tz_up",
+		"on-click-backward": "tz_down",
+		"on-scroll-up": "shift_up",
+		"on-scroll-down": "shift_down"
+	}
+    },
+    "backlight": {
+        // "device": "acpi_video1",
+        "format": "{icon} {percent}%",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "min-brightness": 1
+    },
+    "sway/language": {
+	"format": "{}",
+	"on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+    },
+    "battery": {
+        "states": {
+            "good": 80,
+            "warning": 20,
+            "critical": 5
+        },
+        "format": "{icon} {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-charging": " {capacity}%", 
+        "format-plugged": " {capacity}%",
+        // "format-good": "", // An empty format will hide the module
+        "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "",
+        "format-ethernet": "󰌗",
+        "tooltip-format": " {essid} ({signalStrength}%) via {ifname}",
+        "format-linked": " (No IP)", 
+        "format-disconnected": ""
+    },
+    "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "{icon} {volume}%", 
+        "format-bluetooth": "{icon} {volume}%",
+        "format-bluetooth-muted": "{icon} Muted}",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "󰂑",
+            "headset": "󰂑",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+     },
+     "custom/power": {
+     "format" : "⏻",
+	 "tooltip": false,
+	 "menu": "on-click",
+	 "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+	 "menu-actions": {
+		"shutdown": "systemctl poweroff",
+		"reboot": "systemctl reboot",
+		"suspend": "systemctl suspend",
+		"hibernate": "systemctl hibernate"
+	}
+    }
+}
